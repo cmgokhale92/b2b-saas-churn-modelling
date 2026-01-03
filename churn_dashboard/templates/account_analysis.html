@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        :root {
+            --bg-main: #f6f8fb;
+            --card-bg: #ffffff;
+            --primary: #1f3a5f;
+            --secondary: #4a6fa5;
+            --muted: #6b7280;
+            --border-light: #e5e7eb;
+    
+            --risk-high: #c0392b;
+            --risk-medium: #f39c12;
+            --risk-low: #27ae60;
+        }
+    
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            margin: 0;
+            padding: 0;
+            color: #111827;
+        }
+    
+        .header {
+            background: linear-gradient(135deg, var(--primary), #162a45);
+            color: white;
+            padding: 32px 40px;
+            margin-bottom: 30px;
+        }
+    
+        .header h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+    
+        .header p {
+            margin-top: 8px;
+            color: #c7d2fe;
+            font-size: 14px;
+        }
+    
+        .container {
+            padding: 0 40px 40px;
+            max-width: 1200px;
+        }
+    
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            border: 1px solid var(--border-light);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+    
+        .card h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+    
+        /* Dropdown */
+        select {
+            padding: 10px 12px;
+            font-size: 14px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+            min-width: 220px;
+        }
+    
+        /* Risk badge */
+        .risk-score {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 0;
+        }
+    
+        .risk-label {
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+            font-weight: 600;
+        }
+    
+        .High { color: var(--risk-high); }
+        .Medium { color: var(--risk-medium); }
+        .Low { color: var(--risk-low); }
+    
+        /* Driver list */
+        .drivers li {
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+    
+        .drivers span.up {
+            color: var(--risk-high);
+            font-weight: 600;
+        }
+    
+        .drivers span.down {
+            color: var(--risk-low);
+            font-weight: 600;
+        }
+    
+        /* Snapshot grid */
+        .snapshot {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            font-size: 14px;
+        }
+    
+        .snapshot strong {
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        .snapshot div {
+            background: #f9fafb;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid var(--border-light);
+        }
+        
+    
+        /* Actions */
+        .actions li {
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+    </style>
+    
+</head>
+<body>
+    <div class="header">
+        <h1>Account Risk Analysis</h1>
+        <p>Understand churn risk drivers and engagement signals for individual brand accounts</p>
+    </div>
+    
+    <div class="container">
+    
+        <!-- Account Selector -->
+        <div class="card">
+            <form method="get">
+                <label><strong>Select Account</strong></label><br><br>
+                <select name="account_id" onchange="this.form.submit()">
+                    {% for acc in accounts %}
+                        <option value="{{ acc }}" {% if acc == selected %}selected{% endif %}>
+                            {{ acc }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </form>
+        </div>
+    
+        <!-- Risk Score -->
+        <div class="card">
+            <p class="risk-score {{ risk_bucket }}">
+                {{ risk_pct }}%
+            </p>
+            <p class="risk-label {{ risk_bucket }}">
+                {{ risk_bucket }} Churn Risk
+            </p>
+        </div>
+    
+        <!-- Drivers -->
+        <div class="card">
+            <h3>Top Risk Drivers</h3>
+            <ul class="drivers">
+                {% for d, dir in drivers %}
+                    <li>
+                        {% if dir == "up" %}
+                            🔺 <span class="up">{{ d }}</span>
+                        {% else %}
+                            🔻 <span class="down">{{ d }}</span>
+                        {% endif %}
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    
+        <!-- Snapshot -->
+        <div class="card">
+            <h3>Account Snapshot</h3>
+        
+            <div class="snapshot">
+                {% for key, value in snapshot.items %}
+                    <div>
+                        <strong>{{ key }}</strong><br>
+                        {{ value }}
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+        
+    
+        <!-- Actions -->
+        <div class="card">
+            <h3>Suggested Customer Success Actions</h3>
+            <ul class="actions">
+                <li>Prioritize outreach to understand enforcement challenges</li>
+                <li>Review enforcement turnaround time and bottlenecks</li>
+                <li>Encourage broader channel or region coverage</li>
+                <li>Discuss contract expansion or multi-type coverage</li>
+            </ul>
+        </div>
+    
+    </div>
+    
+</body>
+</html>
+  

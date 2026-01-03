@@ -161,5 +161,15 @@ scored_df["risk_bucket"] = scored_df["churn_risk"].apply(bucket)
 scored_df = scored_df.sample(50, random_state=42)
 scored_df.reset_index(drop=True, inplace=True)
 
+scored_df["churn_risk_pct"] = (scored_df["churn_risk"] * 100).round(0).astype(int)
+    
+trend_label_map = {
+    1: "Increasing",
+    0: "Stable",
+    -1: "Decreasing"
+}
+
+scored_df["volume_trend_label"] = scored_df["volume_trend_3m"].map(trend_label_map)
+
 scored_df.to_csv("ui_data.csv", index=False)
 
