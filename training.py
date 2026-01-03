@@ -140,4 +140,26 @@ test_auc = roc_auc_score(y_test, test_probs)
 
 print(f"Test ROC-AUC: {test_auc:.3f}")
 
+# -------------------------------------------------------------------
+# 9. SAVE TEST SET BACK WITH PROBS FOR UI
+# -------------------------------------------------------------------
+
+scored_df = X_test.copy()
+scored_df["churn_risk"] = test_probs
+
+# Simple risk buckets (UI-friendly)
+def bucket(p):
+    if p >= 0.7:
+        return "High"
+    elif p >= 0.4:
+        return "Medium"
+    return "Low"
+
+scored_df["risk_bucket"] = scored_df["churn_risk"].apply(bucket)
+
+# Pick a subset for demo UI
+scored_df = scored_df.sample(50, random_state=42)
+scored_df.reset_index(drop=True, inplace=True)
+
+scored_df.to_csv("ui_data.csv", index=False)
 

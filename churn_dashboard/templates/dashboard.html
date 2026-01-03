@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Churn Risk Intelligence</title>
+    <style>
+        :root {
+            --bg-main: #f6f8fb;
+            --card-bg: #ffffff;
+            --primary: #1f3a5f;
+            --secondary: #4a6fa5;
+            --muted: #6b7280;
+            --border-light: #e5e7eb;
+    
+            --risk-high: #c0392b;
+            --risk-medium: #f39c12;
+            --risk-low: #27ae60;
+        }
+    
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            margin: 0;
+            padding: 0;
+            color: #111827;
+        }
+    
+        /* ===== HEADER ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary), #162a45);
+            color: white;
+            padding: 32px 40px;
+            margin-bottom: 30px;
+        }
+    
+        .header h1 {
+            margin: 0;
+            font-size: 28px;
+            letter-spacing: 0.3px;
+        }
+    
+        .header p {
+            margin-top: 8px;
+            color: #c7d2fe;
+            font-size: 14px;
+            max-width: 700px;
+        }
+    
+        /* ===== PAGE WRAPPER ===== */
+        .container {
+            padding: 0 40px 40px;
+        }
+    
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid var(--border-light);
+        }
+    
+        /* ===== METRICS ===== */
+        .metrics {
+            display: flex;
+            gap: 20px;
+        }
+    
+        .metric {
+            flex: 1;
+            text-align: center;
+            padding: 14px;
+        }
+    
+        .metric h2 {
+            margin: 0;
+            font-size: 30px;
+            color: var(--primary);
+        }
+    
+        .metric p {
+            margin-top: 6px;
+            font-size: 13px;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+    
+        /* ===== TABLE ===== */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+    
+        th, td {
+            padding: 12px 10px;
+            border-bottom: 1px solid var(--border-light);
+            text-align: center;
+            font-size: 14px;
+        }
+    
+        th {
+            color: var(--muted);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 0.6px;
+        }
+    
+        tr:hover {
+            background-color: #f1f5f9;
+            cursor: pointer;
+        }
+    
+        /* ===== RISK COLORS ===== */
+        .High {
+            color: var(--risk-high);
+            font-weight: 700;
+        }
+    
+        .Medium {
+            color: var(--risk-medium);
+            font-weight: 700;
+        }
+    
+        .Low {
+            color: var(--risk-low);
+            font-weight: 700;
+        }
+    
+        /* ===== EXPLANATION ===== */
+        .explain {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #374151;
+        }
+    
+        .explain h3 {
+            margin-top: 0;
+            color: var(--primary);
+        }
+    </style>
+    
+</head>
+
+<body>
+
+<div class="header">
+    <h1>Churn Risk Intelligence</h1>
+    <p>
+        Early warning system for brand churn based on last-month infringement enforcement,
+        engagement patterns, and recent activity trends.
+    </p>
+</div>
+    
+<div class="container">
+
+    <div class="card metrics">
+        <div class="metric">
+            <h2>{{ summary.total_accounts }}</h2>
+            <p>Accounts Analyzed</p>
+        </div>
+        <div class="metric">
+            <h2>{{ summary.high_risk_pct }}%</h2>
+            <p>High Risk</p>
+        </div>
+        <div class="metric">
+            <h2>{{ summary.avg_risk }}%</h2>
+            <p>Avg Churn Risk</p>
+        </div>
+    </div>
+
+    <div class="card">
+    <h3>Account Risk Snapshot</h3>
+    <table>
+    <tr>
+        <th>#</th>
+        <th>Churn Risk</th>
+        <th>Risk Level</th>
+        <th>Volume Trend</th>
+        <th>Days Since Login</th>
+    </tr>
+
+    {% for a in accounts %}
+    <tr>
+        <td>{{ forloop.counter }}</td>
+        <td>{{ a.churn_risk_pct }}%</td>
+        <td class="{{ a.risk_bucket }}">{{ a.risk_bucket }}</td>
+        <td>
+            {% if a.volume_trend_label == "Increasing" %}
+            <span style="color: green;">▲ Increasing</span>
+            {% elif a.volume_trend_label == "Decreasing" %}
+            <span style="color: red;">▼ Decreasing</span>
+            {% else %}
+            <span style="color: gray;">■ Stable</span>
+            {% endif %}
+        </td>
+        <td>{{ a.days_since_last_login }}</td>
+    </tr>
+    {% endfor %}
+    </table>
+    </div>
+
+    <div class="card">
+    <h3>How to interpret this</h3>
+    <p>
+    The model looks at last month’s enforcement outcomes, customer engagement,
+    and recent trends to estimate the likelihood that an account may churn
+    in the upcoming billing cycle.
+    </p>
+    <p>
+    High-risk accounts typically show declining infringement value realization,
+    reduced platform activity, or delayed engagement.
+    </p>
+    </div>
+</div>
+
+</body>
+</html>
