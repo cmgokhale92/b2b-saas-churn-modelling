@@ -1,0 +1,6 @@
+contract_type,total_incoming_volume,customer_filtered_volume,enforcement_volume,enforcement_conversion_rate,customer_action_rate,channels_covered,regions_monitored,monthly_login_count,avg_session_duration_minutes,days_since_last_login,volume_trend_3m,log_monthly_revenue
+Trademark_Name,816,479,322,0.672,0.542,3,5,7,22.8,14,0,7.710362062450827
+Multi_Type,786,250,184,0.738,0.528,4,6,7,20.8,1,0,7.98324904885727
+Copyright_Image,851,448,252,0.564,0.643,2,8,3,32.4,2,1,7.5712058478052455
+Copyright_Image,795,537,209,0.391,0.787,5,9,2,19.6,33,-1,7.973603300056274
+Trademark_Product,753,237,160,0.676,0.767,5,3,10,27.5,12,0,6.599802469687996
